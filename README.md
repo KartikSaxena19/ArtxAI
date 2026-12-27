@@ -2,7 +2,7 @@
 
 ArtxAI is a microservices-based full-stack AI chat and agent platform built on the **MERN stack** with **LangChain / LangGraph**, **Redis**, **Redux Toolkit**, and **Firebase Google Sign-In**. Users can chat with LLMs, trigger real-time web searches via Tavily, persist conversations and messages, and route tasks through a LangGraph multi-agent workflow.
 
-> **Current Status:** Chat, Firebase Google Sign-In, conversation/message persistence, Redis state/caching, and Search-to-Chat routing are active; Coding, Image, PPT, and PDF agents are represented in the target graph architecture below and are UNDER DEVELOPMENT !!.
+> **Current Status:** Chat, Firebase Google Sign-In, conversation/message persistence, Redis state/caching, Search-to-Chat and Coding routing are active; Image, PPT, and PDF agents are represented in the target graph architecture below and are UNDER DEVELOPMENT !!.
 
 ---
 
@@ -25,8 +25,8 @@ Redux Architecture
 ## Key Features
 
 - **Firebase Google Authentication:** Sign in / log in via Firebase Auth on the frontend and sync session/user state through the gateway and `auth` service.
-- **Multi-Agent Orchestration (LangGraph):** Intent routing from `Router Agent` into `Search Agent` (Tavily) and `Chat Agent`, with room for `Coding`, `Image`, `PPT`, and `PDF` agents.
-- **LLM Flexibility:** Lazy-initialized model clients supporting Groq (`openai/gpt-oss-120b`) and Google Gemini (`gemini-2.5-flash`).
+- **Multi-Agent Orchestration (LangGraph):** Intent routing from `Router Agent` into `Search Agent` (Tavily), `Chat Agent` and `Coding Agent`, with room for `Image`, `PPT`, and `PDF` agents.
+- **LLM Flexibility:** Lazy-initialized model clients supporting Groq (`openai/gpt-oss-120b`) and OpenRouter (`nvidia/nemotron-3.5-super-vl:free`).
 - **Microservices Separation:** Independent Express services behind an HTTP proxy gateway (`8000`), keeping `auth` (`8001`), `chat` (`8002`), and `agent` (`8003`) isolated.
 - **State & Caching:** Redis for state/session/caching alongside MongoDB Atlas databases per domain (`/auth`, `/chat`, `/agent`).
 - **Frontend State Management:** Redux Toolkit slices for current user, active conversations, and messages.
