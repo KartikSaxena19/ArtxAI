@@ -71,6 +71,7 @@ GOOGLE_API_KEY=""
 CHAT_SERVICE="http://localhost:8002"
 REDIS_URL="redis://localhost:6379"
 TAVILY_API_KEY=""
+OPENROUTER_API_KEY=""
 ```
 
 ## Installation & Setup
