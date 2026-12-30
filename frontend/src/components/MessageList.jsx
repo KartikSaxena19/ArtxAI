@@ -4,7 +4,7 @@ import MessageBubble from './MessageBubble'
 
 const MessageList = () => {
     const {selectedConversation} = useSelector(state=>state.conversation)
-    const {messages} = useSelector(state=>state.message)
+    const {messages, loading} = useSelector(state=>state.message)
   return (
     <div className='flex-1 overflow-y-auto px-6 py-6 space-y-5 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden '>
       {messages.length==0 || !selectedConversation ? (
@@ -25,10 +25,18 @@ const MessageList = () => {
       ):(
         <div className='space-y-5'>
             {messages.map((msg,i)=>(
-                <div>
+                <div key={msg?.id || i}>
                     <MessageBubble role={msg?.role} content={msg?.content} images={msg?.images || []}/>
                 </div>
             ))}
+            {loading && (
+                <div className="flex justify-start">
+                    <div className="inline-flex items-center gap-2 px-4 py-2.5 rounded-2xl bg-transparent text-[13px] text-slate-300">
+                        {/* <span className="w-2 h-2 rounded-full bg-indigo-400 animate-ping" /> */}
+                        <span className="animate-pulse">Analyzing...</span>
+                    </div>
+                </div>
+            )}
         </div>
       ) }
     </div>

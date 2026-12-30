@@ -5,7 +5,7 @@ import ChatInput from './ChatInput'
 import { useEffect } from 'react'
 import { useDispatch, useSelector } from 'react-redux'
 import getMessages from '../features/getMessages'
-import { setArtifacts, setMessages } from '../redux/messageSlice'
+import { setArtifacts, setMessages, setLoading } from '../redux/messageSlice'
 
 const ChatArea = () => {
   const {selectedConversation}=useSelector(state=>state.conversation)
@@ -19,6 +19,7 @@ const ChatArea = () => {
         dispatch(setMessages(data))
         const latestArtifactMessage=[...data].reverse().find(msg=>msg.artifacts && msg.artifacts.length>0)
         dispatch(setArtifacts(latestArtifactMessage.artifacts || []))
+        dispatch(setLoading(false))
       }
     }
     getMesg()
